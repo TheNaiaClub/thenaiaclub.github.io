@@ -81,7 +81,7 @@
 // store buttons: the app isn't live yet, so tapping explains that and offers a launch email
 document.addEventListener("click", function (e) {
   var b = e.target.closest(".store");
-  var pops = document.querySelectorAll(".storepop");
+  var pops = document.querySelectorAll(".storepop:not(.open)");
   if (!b) { if (!e.target.closest(".storepop")) pops.forEach(function (p) { p.hidden = true; }); return; }
   var wrap = b.closest(".stores"), pop = wrap && wrap.nextElementSibling;
   if (!pop || !pop.classList.contains("storepop")) return;
@@ -92,7 +92,7 @@ document.addEventListener("click", function (e) {
   pop.hidden = false;
   pop.classList.remove("pop-in"); void pop.offsetWidth; pop.classList.add("pop-in");
 });
-// launch list: send the email to info.thenaiaclub@icloud.com through FormSubmit.
+// launch list: add the email to the MailerLite "Naia launch list" group.
 // Uses a normal form post into a hidden frame (no background request that can hang).
 document.addEventListener("submit", function (e) {
   var f = e.target.closest(".wl");
@@ -120,7 +120,7 @@ document.addEventListener("submit", function (e) {
     }
     f.hidden = true; box.querySelector(".sp-s").hidden = true;
     box.querySelector(".sp-t").textContent = "You’re on the list";
-    msg.textContent = "Check your inbox for a little hello from us. Not there? Peek in Promotions or Spam and move it to your inbox, so you don't miss launch day."; msg.className = "wl-msg ok";
+    msg.textContent = "We’ll email you once, the day Naia is on the App Store. That’s it."; msg.className = "wl-msg ok";
   }
   // MailerLite: adds the email to the "Launch list" group; MailerLite then sends the welcome email.
   var ML = "https://assets.mailerlite.com/jsonp/2826894/forms/205211427578840594/subscribe";
@@ -132,7 +132,8 @@ document.addEventListener("submit", function (e) {
       // the browser blocked reading the answer: send again without reading it
       try { fetch(ML, { method: "POST", mode: "no-cors", body: body, keepalive: true }).then(function () { finish(true); }, function () { finish(false); }); } catch (x) { finish(false); }
     });
-  setTimeout(function () { if (!done) finish(true); }, 6000);
+  // no answer after 12 s: say so instead of pretending it worked
+  setTimeout(function () { if (!done) finish(false); }, 12000);
 });
 // jumping to a section from the menu: show everything at once, no fade-in
 (function () {

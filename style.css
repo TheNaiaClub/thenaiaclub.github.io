@@ -750,7 +750,7 @@ html.moving .beams i:nth-child(2n){animation-duration:12s;animation-delay:-4s}
 html.js.moving .words span{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(6px);animation:surface .9s cubic-bezier(.2,.7,.2,1) forwards}
 .words span:nth-child(1){animation-delay:.05s}.words span:nth-child(2){animation-delay:.13s}.words span:nth-child(3){animation-delay:.21s}.words span:nth-child(4){animation-delay:.29s}.words span:nth-child(5){animation-delay:.37s}.words span:nth-child(6){animation-delay:.45s}.words span:nth-child(7){animation-delay:.7s;animation-duration:1.3s}
 @keyframes surface{to{opacity:1;transform:none;filter:none}}
-html.js.moving .hero .lead,html.js.moving .hero .stores,html.js.moving .hero .soon{opacity:0;animation:fadein 1s ease forwards 1s}
+html.js.moving .hero .lead,html.js.moving .hero .stores,html.js.moving .hero .storepop.open,html.js.moving .hero .soon{opacity:0;animation:fadein 1s ease forwards 1s}
 @keyframes fadein{to{opacity:1}}
 /* phone floats */
 html.moving .float .phone{animation:floaty 7s ease-in-out infinite alternate}
@@ -774,7 +774,7 @@ html.moving .caustic{animation:breathe 8s ease-in-out infinite alternate}
 @keyframes breathe{to{opacity:.6;transform:scale(1.08)}}
 .finale h2{font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:-.025em;text-shadow:0 0 50px rgba(169,156,235,.35)}
 @media (max-width:560px){.finale{padding-top:70px}.finale h2{font-size:2.1rem}.beams i{width:22vw}}
-@media (prefers-reduced-motion:reduce){html .words span,html .hero .lead,html .hero .stores,html .hero .soon,html .reveal{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+@media (prefers-reduced-motion:reduce){html .words span,html .hero .lead,html .hero .stores,html .hero .storepop.open,html .hero .soon,html .reveal{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 .beams i{background:linear-gradient(180deg,rgba(185,225,245,.42),rgba(170,215,240,.12) 45%,transparent 78%);filter:blur(14px)}
 .cine::after{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:linear-gradient(rgba(150,210,240,.10),transparent);pointer-events:none}
 .beams{mix-blend-mode:normal}
