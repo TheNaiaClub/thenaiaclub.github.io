@@ -12,13 +12,4 @@
   font-display: swap;
   src: url(montserrat.woff2) format('woff2');
 }
-/* Burgues Script (commercial font, needs a web licence).
-   Put the licensed webfont at fonts/burgues-script.woff2 and it is used automatically.
-   Until then the script words fall back to Montserrat italic. */
-@font-face {
-  font-family: 'Burgues Script';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url(burgues-script.woff2) format('woff2');
-}
+/* Script words use Montserrat italic. To use Burgues Script, buy a web licence, add the file and an @font-face here. */

@@ -107,20 +107,20 @@ document.addEventListener("submit", function (e) {
   if (typos[dom] && f.dataset.fixed !== email) {
     var fixed = parts[0] + "@" + typos[dom];
     f.email.value = fixed; f.dataset.fixed = fixed;
-    msg.textContent = "Did you mean " + fixed + "? We fixed it. Tap Notify me again."; msg.className = "wl-msg err"; f.email.focus(); return;
+    msg.textContent = "Did you mean " + fixed + "? We fixed it. Tap the button again."; msg.className = "wl-msg err"; f.email.focus(); return;
   }
-  btn.disabled = true; btn.textContent = "Sending…"; msg.textContent = ""; msg.className = "wl-msg";
+  var label = btn.textContent; btn.disabled = true; btn.textContent = "Sending…"; msg.textContent = ""; msg.className = "wl-msg";
   var done = false;
   function finish(ok) {
     if (done) return; done = true;
     if (ok === false) {
-      btn.disabled = false; btn.textContent = "Notify me";
+      btn.disabled = false; btn.textContent = label;
       msg.innerHTML = "Couldn’t sign you up just now. Please try again, or follow <a href=\"https://instagram.com/thenaiaclub\" target=\"_blank\" rel=\"noopener\">@thenaiaclub</a>.";
       msg.className = "wl-msg err"; done = false; return;
     }
     f.hidden = true; box.querySelector(".sp-s").hidden = true;
     box.querySelector(".sp-t").textContent = "You’re on the list";
-    msg.textContent = "We’ll email you once, the day Naia is on the App Store. That’s it."; msg.className = "wl-msg ok";
+    msg.textContent = "You’ll get a few short emails before launch, and one the day Naia is out."; msg.className = "wl-msg ok";
   }
   // MailerLite: adds the email to the "Launch list" group; MailerLite then sends the welcome email.
   var ML = "https://assets.mailerlite.com/jsonp/2826894/forms/205211427578840594/subscribe";
